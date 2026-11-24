@@ -1,45 +1,46 @@
-# WEB-115 Final Project
+# The Last Broadcast
 
 ## Team Members and Roles
 
-- **Dmytro Vizir (`Dim4312`)** — Repository setup, project planning, and README. Planned responsibilities include implementing and testing the game's choices and navigation.
-- **Teammate** — Role pending. I reached out to discuss the project and divide up the work. I'm still waiting for a reply.
+- **Dmytro Vizir (`Dim4312`)** — Repository setup, project planning, and README. Planned responsibilities include building the choice buttons and testing the routes and endings.
+- **Abraham Bracho** — Role pending. I messaged Abraham to discuss the project and divide up the work. I'm still waiting for a reply.
 
 ## Application Overview
 
-This project is a browser-based choose-your-own-adventure game. The player reads a scene, looks at its image, and chooses what to do next. The first choice splits the story into two main routes. Some choices lead straight to an ending. One route offers a clue that the player can use to answer a question and reach a different ending.
+*The Last Broadcast* is a planned browser-based mystery set at a campus radio station. Minutes before midnight, the player picks up a warning recorded with tomorrow's date. The player can investigate inside the broadcast booth or climb to the rooftop antenna to trace the signal. The goal is to decide whether the warning is worth putting on the air.
 
-- Click a choice button to move to the next scene. The scene text and available choices change as you play.
-- On the question screen, type an answer and submit it. You can try again or leave the question if your answer is incorrect.
-- After any ending, choose **Restart** to return to the first scene and try a different route.
-
-The story title, setting, and scene details are pending. The chart below shows the planned gameplay paths.
+- Read each scene, check its image, and click a choice button to continue.
+- Look for a three-digit code in the station log or on the receiver panel. Enter it at the keypad to open the recording archive and check the warning. If the code is incorrect, you can retry or leave the keypad and preview the recording.
+- There are three endings. You can cut the signal, air the warning without checking it, or verify it before airing it.
+- Choose **Restart** after any ending to return to the opening scene and try a different route.
 
 ## Story Flowchart
 
 ```mermaid
 flowchart TD
-    Start[Opening scene] -->|First choice| A[Route A]
-    Start -->|Second choice| B[Route B]
+    Start[Pick up the warning] -->|Go inside| Booth[Broadcast booth]
+    Start -->|Go upstairs| Roof[Rooftop]
 
-    A -->|Investigate| A1[Find a clue]
-    A -->|Continue| A2[Continue without the clue]
-    B -->|Explore| B1[Explore the alternate route]
-    B -->|Leave| B2[Leave the alternate route]
+    Booth -->|Look for a clue| Log[Station log]
+    Booth -->|Handle the signal now| Desk[Broadcast desk]
+    Roof --> Antenna[Inspect the antenna]
+    Antenna -->|Trace the signal| Panel[Receiver panel]
+    Antenna -->|Shut off the receiver| Silent[Ending 1 - Cut the signal]
 
-    A1 --> Review[Review the clue]
-    Review --> Question[Enter an answer]
-    Question -->|Correct| End3[Ending 3]
-    Question -->|Incorrect| Retry[Try again or leave]
-    Retry -->|Try again| Question
-    Retry -->|Leave| End2[Ending 2]
+    Log --> Review[Read the three-digit clue]
+    Panel --> Review
+    Review --> Keypad[Enter the archive code]
+    Keypad -->|Correct code| Verified[Ending 3 - Verify and air the warning]
+    Keypad -->|Incorrect code| Retry[Retry or leave the keypad]
+    Retry -->|Retry| Keypad
+    Retry -->|Leave| Preview[Preview the recording]
 
-    A2 --> End1[Ending 1]
-    B1 -->|Continue| End1
-    B1 -->|Turn back| End2
-    B2 --> End2
+    Desk -->|Listen first| Preview
+    Desk -->|Cut the signal| Silent
+    Preview -->|Air it| Unverified[Ending 2 - Air the unverified warning]
+    Preview -->|Cut the signal| Silent
 
-    End1 -->|Restart| Start
-    End2 -->|Restart| Start
-    End3 -->|Restart| Start
+    Silent -->|Restart| Start
+    Unverified -->|Restart| Start
+    Verified -->|Restart| Start
 ```
