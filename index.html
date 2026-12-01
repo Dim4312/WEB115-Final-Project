@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The Last Broadcast</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="story.js" defer></script>
+    <script src="game.js" defer></script>
+</head>
+<body>
+    <main>
+        <h1>The Last Broadcast</h1>
+        <p id="location"></p>
+
+        <img id="story-image" src="images/booth.png" alt="Radio equipment"
+             tabindex="0" aria-describedby="image-hint">
+        <p id="image-hint" hidden></p>
+
+        <h2 id="scene-title" tabindex="-1"></h2>
+        <p id="paragraph1"></p>
+        <p id="paragraph2"></p>
+        <p id="paragraph3"></p>
+
+        <form id="code-form" hidden>
+            <label for="archive-code">Archive code</label>
+            <input id="archive-code" type="text" inputmode="numeric" maxlength="3"
+                   autocomplete="off" aria-describedby="code-message">
+            <button type="submit">Unlock</button>
+            <p id="code-message" role="status"></p>
+        </form>
+
+        <button type="button" id="choice-one"></button>
+        <button type="button" id="choice-two"></button>
+        <p id="shortcut-hint">Press 1 or 2 to choose.</p>
+
+        <hr>
+        <h2>Clues</h2>
+        <p id="no-clues">No clues yet.</p>
+        <ul id="clues"></ul>
+
+        <button type="button" id="save-button">Save progress</button>
+        <button type="button" id="load-button">Load progress</button>
+        <p id="save-message" role="status"></p>
+        <p id="last-ending" hidden></p>
+    </main>
+</body>
+</html>

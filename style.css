@@ -1,0 +1,41 @@
+body {
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 0 16px;
+    background-color: #efefef;
+    color: #222;
+    font-family: Arial, sans-serif;
+}
+
+main {
+    background-color: white;
+    border: 1px solid #aaa;
+    padding: 16px;
+}
+
+h1 {
+    color: #243b55;
+}
+
+#story-image {
+    width: 320px;
+    max-width: 100%;
+    border: 1px solid #999;
+}
+
+button, input {
+    font: inherit;
+    padding: 5px 8px;
+}
+
+button {
+    margin: 3px 2px 3px 0;
+}
+
+#archive-code {
+    width: 5ch;
+}
+
+#image-hint, #shortcut-hint {
+    font-size: 0.9rem;
+}
