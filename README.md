@@ -1,13 +1,15 @@
 # The Last Broadcast
 
+**Play it live:** https://dim4312.github.io/WEB115-Final-Project/
+
 ## Team Members and Roles
 
-- **Dmytro Vizir (`Dim4312`)** — Repository setup, project planning, and README. Planned responsibilities include building the choice buttons and testing the routes and endings.
+- **Dmytro Vizir (`Dim4312`)** — Repository setup, project planning, and README. Built the scenes, choice buttons, archive keypad, and save system, and tested every route and ending.
 - **Abraham Bracho** — Role pending. I messaged Abraham to discuss the project and divide up the work. I'm still waiting for a reply.
 
 ## Application Overview
 
-*The Last Broadcast* is a planned browser-based mystery set at a campus radio station. Minutes before midnight, the player picks up a warning recorded with tomorrow's date. The player can investigate inside the broadcast booth or climb to the rooftop antenna to trace the signal. The goal is to decide whether the warning is worth putting on the air.
+*The Last Broadcast* is a browser-based interactive mystery set at a campus radio station. Minutes before midnight, the player picks up a warning recorded with tomorrow's date. The player can investigate inside the broadcast booth or climb to the rooftop antenna to trace the signal. The goal is to decide whether the warning is worth putting on the air.
 
 - Read each scene, check its image, and click a choice button to continue.
 - Look for a three-digit code in the station log or on the receiver panel. Enter it at the keypad to open the recording archive and check the warning. If the code is incorrect, you can retry or leave the keypad and preview the recording.
@@ -44,3 +46,29 @@ flowchart TD
     Unverified -->|Restart| Start
     Verified -->|Restart| Start
 ```
+
+## How to Play
+
+Open the [live site](https://dim4312.github.io/WEB115-Final-Project/), or download the repository and open `index.html` in a browser. No build step or server is needed.
+
+- Click a choice button, or press **1** or **2** on the keyboard.
+- Hover over (or tab to) the scene image for a hint.
+- Clues you find are listed under **Clues**.
+- **Save progress** and **Load progress** keep your place in the same browser using `localStorage`.
+- On the live site, a session cookie remembers the last ending you reached.
+
+## JavaScript Features
+
+- A `Scene` class and a `scenes` object hold every scene's text, image, and choices, so adding a scene does not require new HTML.
+- One `showScene()` function updates the title, image, paragraphs, and buttons with DOM methods.
+- The archive keypad uses a form `submit` event and a regular expression to accept exactly three digits, then branches to the verified ending or the retry scene.
+- Save and load use `JSON.stringify` / `JSON.parse` with `try...catch`, and a loaded save is checked before it is used.
+- Keyboard shortcuts, mouse and focus events for image hints, and focus management for screen reader users.
+
+## Files
+
+- `index.html` — page structure and controls
+- `style.css` — layout and colors
+- `story.js` — the `Scene` class, all scenes, choices, and image descriptions
+- `game.js` — choices, clues, keypad validation, saving, and loading
+- `images/` — scene illustrations
