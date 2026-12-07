@@ -4,7 +4,7 @@
 
 ## Team Members and Roles
 
-- **Dmytro Vizir (`Dim4312`)** — Project planning, repository setup, README, flowchart, game implementation, and route testing.
+- **Dmytro Vizir (`Dim4312`)** — Project coordination, repository setup, README, flowchart, and route testing.
 - **Abraham Bracho** — Assigned teammate. No project contribution is recorded in this repository.
 
 ## Application Overview
