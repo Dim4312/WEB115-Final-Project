@@ -9,7 +9,7 @@
 
 ## Application Overview
 
-*The Last Broadcast* is a browser-based interactive mystery set at a campus radio station. Minutes before midnight, the player picks up a warning recorded with tomorrow's date. The player can investigate inside the broadcast booth or climb to the rooftop antenna to trace the signal. The goal is to decide whether the warning is worth putting on the air.
+*The Last Broadcast* is a browser-based mystery set at a campus radio station. Minutes before midnight, a recording dated tomorrow warns the player about a pipe above the east stairs in the old science building. The player can investigate in the booth or trace the signal from the rooftop before deciding whether to air the warning.
 
 - Read each scene, check its image, and click a choice button to continue.
 - Look for a three-digit code in the station log or on the receiver panel. Enter it at the keypad to open the recording archive and check the warning. If the code is incorrect, you can retry or leave the keypad and preview the recording.

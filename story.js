@@ -11,81 +11,81 @@ class Scene {
 // Each choice names the next scene to show.
 const scenes = {
     start: new Scene("Incoming signal", "Campus radio station, 11:52 PM", "booth", [
-        "You are closing up the campus radio station when the emergency receiver crackles to life. A calm voice reads a warning about the old science building and then gives the date: tomorrow.",
-        "The recording ends with a station ID you have never heard, and the signal light keeps blinking. Midnight is eight minutes away.",
-        "Where do you start?"
+        "You've got one arm in your coat when the receiver clicks. A voice says, \"If you're in the old science building, stay off the east stairs. The pipe over the landing is about to go.\"",
+        "The file is marked 12:03 a.m. tomorrow. Your phone says 11:52 p.m. tonight. You check it twice.",
+        "You can check the board in the booth or go up to the antenna and see where the signal's coming from. Behind you, the warning starts again."
     ], [
         { label: "Go inside to the booth", nextScene: "booth" },
         { label: "Climb to the rooftop", nextScene: "roof" }
     ]),
     booth: new Scene("Broadcast booth", "Campus radio station", "booth", [
-        "The booth smells like old coffee and warm electronics. The recording is still loaded on the broadcast desk, ready to go out with one button.",
-        "On the shelf, the station log sits open. Engineers write every access code and signal change in it."
+        "Somebody left half a bag of pretzels beside the board. You move it out of the way. The warning is already queued on the desk where the next song would usually be.",
+        "The station log is open under the shelf. If the engineer knew anything about this, that's where she'd have written it down."
     ], [
         { label: "Look for a clue in the log", nextScene: "log" },
         { label: "Handle the signal now", nextScene: "desk" }
     ]),
     roof: new Scene("Rooftop", "Above the station", "roof", [
-        "Cold wind hits you as you push open the roof door. The station antenna hums against the night sky, louder than it should.",
-        "A thick cable runs from the antenna down to a weatherproof receiver box."
+        "You catch the roof door before the wind slams it. Across the quad, two windows are still lit in the old science building.",
+        "A cable from the antenna disappears into a metal box by the railing. Its little green light is blinking."
     ], [{ label: "Inspect the antenna", nextScene: "antenna" }]),
     log: new Scene("Station log", "Campus radio station", "log", [
-        "You flip past weeks of song lists and weather reports. Near the back, a sticky note is taped to the page.",
-        "It reads: \"Archive keypad: our channel number, no decimal.\""
+        "Most of the log is song requests and crossed-out DJ shifts. A note in the margin catches your eye.",
+        "It says, \"Archive code is the station frequency. Leave out the dot.\" The rest of the page is a complaint about somebody losing the key again."
     ], [{ label: "Read the note closely", nextScene: "clue" }]),
     desk: new Scene("Broadcast desk", "Campus radio station", "booth", [
-        "Your hand hovers over the board. The warning could be a prank, a glitch, or something real.",
-        "You could listen to the whole recording before deciding, or kill the signal and go home."
+        "There's a handwritten label on the mixer that says AIR. You've hit that switch plenty of times to play a song. This feels different.",
+        "You could listen through the headphones first. The power switch is right there, too."
     ], [
         { label: "Listen first", nextScene: "preview" },
         { label: "Cut the signal", nextScene: "silent" }
     ]),
     antenna: new Scene("Receiving antenna", "Above the station", "roof", [
-        "The antenna is pulling in a signal on the station's own frequency, but nobody else on campus is transmitting tonight.",
-        "You can follow the cable to the receiver box, or flip the breaker and shut the whole thing down."
+        "A little display at the base of the antenna reads 91.7. That's your station. As far as you know, you're the only one still on shift.",
+        "The cable runs past the roof breaker. You can follow it to the receiver box or flip the breaker and stop the signal here."
     ], [
         { label: "Trace the signal", nextScene: "panel" },
         { label: "Shut off the receiver", nextScene: "silent" }
     ]),
     panel: new Scene("Receiver panel", "Above the station", "receiver", [
-        "Inside the receiver box, a faded label is stuck to the door. Someone wrote the archive access hint here in case they got locked out.",
-        "It reads: \"Archive keypad: our channel number, no decimal.\""
+        "The latch sticks, then opens hard enough to knock your knuckles. On the inside of the cover, someone's stuck a strip of masking tape.",
+        "In marker it says, \"Need the archive code? Use our frequency. No decimal.\""
     ], [{ label: "Read the label closely", nextScene: "clue" }]),
     clue: new Scene("Archive access clue", "Station records", "log", [
-        "The station broadcasts on 91.7 FM. Take away the decimal point and you get a three-digit code.",
-        "The archive keeps a copy of every recording the station has ever received. If this warning is real, the archive can prove where it came from.",
-        "The clue has been added to your list below."
+        "Every DJ at the station says \"ninety-one point seven\" about twenty times a shift. Drop the dot and you have three digits to try.",
+        "The archive should have a copy of the clip and a record of who sent it. You'd feel a lot better about going on air if you had a name.",
+        "You jot the hint down before heading to the archive."
     ], [{ label: "Go to the archive keypad", nextScene: "keypad" }]),
     keypad: new Scene("Archive keypad", "Station archive", "receiver", [
-        "A metal door with a small keypad guards the station archive. A red light waits for a code.",
-        "Enter the three-digit archive code."
+        "The hallway outside the archive is dark except for the little red light over the keypad. You use your phone to see the numbers.",
+        "The keypad takes three digits. What was the station frequency again?"
     ], []),
     retry: new Scene("Code rejected", "Station archive", "receiver", [
-        "The keypad buzzes and the light stays red. Wrong code.",
-        "The clock says 11:58. You can try again, or give up on the archive and go listen to the recording."
+        "You get a flat buzz. The handle won't budge.",
+        "It's 11:58. You can try the code again or head back to the booth and listen to the clip while there's still time."
     ], [
         { label: "Try again", nextScene: "keypad" },
         { label: "Leave the keypad", nextScene: "preview" }
     ]),
     preview: new Scene("Recording preview", "Broadcast desk", "booth", [
-        "You put on headphones and play the full recording. The voice sounds like someone from the station, but you can't place it.",
-        "Without the archive, you have no way to check where it came from. It is 11:59.",
-        "Do you put it on the air?"
+        "Through the headphones, you hear a second person in the background asking if there's anyone upstairs. Then the clip cuts off.",
+        "You play the last few seconds again. There's no name. You try the campus facilities number, but nobody picks up.",
+        "The clock on the board rolls over to 11:59. Do you air what you've got?"
     ], [
         { label: "Air the warning", nextScene: "unverified" },
         { label: "Cut the signal", nextScene: "silent" }
     ]),
     silent: new Scene("Signal cut", "Ending 1 of 3", "offline", [
-        "The signal light goes dark and the station falls silent. Midnight passes with only the hum of the heater.",
-        "You will never know if the warning was real. Tomorrow, you find yourself checking the news more than usual."
+        "The warning cuts out halfway through the word \"stairs.\" You wait until midnight passes, then lock up.",
+        "In the morning, there's yellow tape across the east entrance. A custodian waves you around to the other side. You almost ask what happened."
     ], [{ label: "Restart", nextScene: "start" }]),
     unverified: new Scene("Unverified broadcast", "Ending 2 of 3", "booth", [
-        "You push the fader up and the warning goes out across campus at midnight.",
-        "By morning, the science building is closed and everyone is talking about it. But nobody, including you, can say where the message came from."
+        "You put the clip on air and tell anyone in the building to take another way out. A couple of minutes later, a listener calls and asks if you know who sent it. You have to say you don't.",
+        "By morning the east stairs are closed. Someone posts your broadcast in the campus group chat with the caption \"stairwell collapse.\" You type back that nobody said it collapsed."
     ], [{ label: "Restart", nextScene: "start" }]),
     verified: new Scene("Verified broadcast", "Ending 3 of 3", "archive", [
-        "The light turns green and the archive door clicks open. The same recording is in the files, logged by the station's own engineer and marked urgent.",
-        "Now you know the source. You air the warning at midnight with the facts to back it up, and campus security closes the old science building before anyone gets hurt."
+        "The light goes green. In the archive, you find the original clip under the station engineer's name. She attached a maintenance ticket and a photo of water dripping over the east landing.",
+        "You call campus security, go on air, and tell anyone listening to use the west doors. When the guard calls back, he's cleared the stairs. Over the phone, you can hear water hitting the steps."
     ], [{ label: "Restart", nextScene: "start" }])
 };
 
