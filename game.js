@@ -23,6 +23,8 @@ const codeInput = document.getElementById("archive-code");
 const codeMessage = document.getElementById("code-message");
 const clueList = document.getElementById("clues");
 const noClues = document.getElementById("no-clues");
+const progressForm = document.getElementById("progress-form");
+const progressAction = document.getElementById("progress-action");
 const saveMessage = document.getElementById("save-message");
 const lastEnding = document.getElementById("last-ending");
 
@@ -32,6 +34,7 @@ function changeImage(filename, altText) {
 }
 
 function showClues() {
+    // Rebuild the list so it also reflects loaded games and restarts.
     clueList.textContent = "";
     noClues.hidden = state.clues.length > 0;
 
@@ -66,7 +69,16 @@ function showScene(focusTitle) {
 
     shortcutHint.textContent = scene.choices.length === 1 ? "Press 1 to choose." : "Press 1 or 2 to choose.";
     shortcutHint.hidden = scene.choices.length === 0;
-    codeForm.hidden = state.sceneId !== "keypad";
+
+    // Reuse the first choice button to unlock the archive on the keypad scene.
+    const isKeypad = state.sceneId === "keypad";
+    codeForm.hidden = !isKeypad;
+    choiceButtons[0].type = isKeypad ? "submit" : "button";
+    if (isKeypad) {
+        choiceButtons[0].textContent = "Unlock";
+        choiceButtons[0].hidden = false;
+    }
+
     codeInput.value = "";
     codeInput.removeAttribute("aria-invalid");
     codeMessage.textContent = "";
@@ -89,6 +101,7 @@ function moveTo(sceneId) {
     saveMessage.textContent = "";
     showScene(true);
 
+    // Keep the last ending in a session cookie when the game is hosted.
     if (location.protocol !== "file:") {
         if (sceneId === "silent" || sceneId === "unverified" || sceneId === "verified") {
             document.cookie = "last-broadcast-ending=" + sceneId + "; SameSite=Lax";
@@ -118,6 +131,7 @@ function showLastEnding() {
 }
 
 function saveGame() {
+    // Keep a copy for this page in case browser storage is unavailable.
     savedGame = JSON.stringify(state);
 
     try {
@@ -147,6 +161,7 @@ function loadGame() {
     try {
         const loaded = JSON.parse(storedGame);
 
+        // Check the saved scene and clues before replacing the current progress.
         if (!loaded || !(scenes[loaded.sceneId] instanceof Scene) || !Array.isArray(loaded.clues)) {
             throw new Error("Invalid saved game");
         }
@@ -161,7 +176,9 @@ function loadGame() {
 }
 
 choiceButtons[0].addEventListener("click", function () {
-    choose(0);
+    if (choiceButtons[0].type === "button") {
+        choose(0);
+    }
 });
 choiceButtons[1].addEventListener("click", function () {
     choose(1);
@@ -171,6 +188,7 @@ codeForm.addEventListener("submit", function (event) {
     event.preventDefault();
     const answer = codeInput.value.trim();
 
+    // A malformed entry stays here. A valid but wrong code opens the retry scene.
     if (!/^\d{3}$/.test(answer)) {
         codeMessage.textContent = "Enter exactly three digits.";
         codeInput.setAttribute("aria-invalid", "true");
@@ -191,7 +209,8 @@ codeInput.addEventListener("input", function () {
 });
 
 document.addEventListener("keydown", function (event) {
-    if (event.target === codeInput || event.repeat || event.altKey || event.ctrlKey || event.metaKey) {
+    if (event.target === codeInput || event.target === progressAction ||
+        event.repeat || event.altKey || event.ctrlKey || event.metaKey) {
         return;
     }
 
@@ -213,8 +232,14 @@ storyImage.addEventListener("mouseout", hideImageHint);
 storyImage.addEventListener("focus", showImageHint);
 storyImage.addEventListener("blur", hideImageHint);
 
-document.getElementById("save-button").addEventListener("click", saveGame);
-document.getElementById("load-button").addEventListener("click", loadGame);
+progressForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (progressAction.value === "save") {
+        saveGame();
+    } else {
+        loadGame();
+    }
+});
 
 showScene(false);
 if (location.protocol !== "file:") {

@@ -8,6 +8,7 @@ class Scene {
     }
 }
 
+// Each choice names the next scene to show.
 const scenes = {
     start: new Scene("Incoming signal", "Campus radio station, 11:52 PM", "booth", [
         "You are closing up the campus radio station when the emergency receiver crackles to life. A calm voice reads a warning about the old science building and then gives the date: tomorrow.",
@@ -88,6 +89,7 @@ const scenes = {
     ], [{ label: "Restart", nextScene: "start" }])
 };
 
+// Each image has alternative text and a hint the player can reveal.
 const sceneImages = {
     booth: ["Radio desk set to 91.7 FM", "The station log is one way to find a clue."],
     roof: ["Radio antenna on the station roof at night", "Follow the antenna connection to the receiver panel."],

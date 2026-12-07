@@ -10,6 +10,7 @@
 </head>
 <body>
     <main>
+        <!-- The game fills in the image and text for the current scene. -->
         <h1>The Last Broadcast</h1>
         <p id="location"></p>
 
@@ -22,26 +23,35 @@
         <p id="paragraph2"></p>
         <p id="paragraph3"></p>
 
+        <!-- The keypad appears when the player reaches the archive. -->
         <form id="code-form" hidden>
             <label for="archive-code">Archive code</label>
             <input id="archive-code" type="text" inputmode="numeric" maxlength="3"
                    autocomplete="off" aria-describedby="code-message">
-            <button type="submit">Unlock</button>
             <p id="code-message" role="status"></p>
         </form>
 
-        <button type="button" id="choice-one"></button>
+        <!-- The first choice button also submits the keypad when it is open. -->
+        <button type="button" id="choice-one" form="code-form"></button>
         <button type="button" id="choice-two"></button>
         <p id="shortcut-hint">Press 1 or 2 to choose.</p>
 
         <hr>
+        <!-- The list shows clues collected on the current route. -->
         <h2>Clues</h2>
         <p id="no-clues">No clues yet.</p>
         <ul id="clues"></ul>
 
-        <button type="button" id="save-button">Save progress</button>
-        <button type="button" id="load-button">Load progress</button>
-        <p id="save-message" role="status"></p>
+        <!-- Save and load share a form and a status message. -->
+        <form id="progress-form">
+            <label for="progress-action">Progress</label>
+            <select id="progress-action">
+                <option value="save">Save progress</option>
+                <option value="load">Load progress</option>
+            </select>
+            <button type="submit">Apply</button>
+            <p id="save-message" role="status"></p>
+        </form>
         <p id="last-ending" hidden></p>
     </main>
 </body>

@@ -23,7 +23,7 @@ h1 {
     border: 1px solid #999;
 }
 
-button, input {
+button, input, select {
     font: inherit;
     padding: 5px 8px;
 }

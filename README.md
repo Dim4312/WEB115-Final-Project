@@ -1,11 +1,11 @@
 # The Last Broadcast
 
-**Play it live:** https://dim4312.github.io/WEB115-Final-Project/
+[Play on GitHub Pages](https://dim4312.github.io/WEB115-Final-Project/) · [GitHub repository](https://github.com/Dim4312/WEB115-Final-Project)
 
 ## Team Members and Roles
 
-- **Dmytro Vizir (`Dim4312`)** — Repository setup, project planning, and README. Built the scenes, choice buttons, archive keypad, and save system, and tested every route and ending.
-- **Abraham Bracho** — Role pending. I messaged Abraham to discuss the project and divide up the work. I'm still waiting for a reply.
+- **Dmytro Vizir (`Dim4312`)** — Project planning, repository setup, README, flowchart, game implementation, and route testing.
+- **Abraham Bracho** — Assigned teammate. No project contribution is recorded in this repository.
 
 ## Application Overview
 
@@ -25,13 +25,14 @@ flowchart TD
 
     Booth -->|Look for a clue| Log[Station log]
     Booth -->|Handle the signal now| Desk[Broadcast desk]
-    Roof --> Antenna[Inspect the antenna]
+    Roof -->|Inspect the antenna| Antenna[Receiving antenna]
     Antenna -->|Trace the signal| Panel[Receiver panel]
     Antenna -->|Shut off the receiver| Silent[Ending 1 - Cut the signal]
 
-    Log --> Review[Read the three-digit clue]
-    Panel --> Review
-    Review --> Keypad[Enter the archive code]
+    Log -->|Read the note closely| Review[Archive access clue]
+    Panel -->|Read the label closely| Review
+    Review -->|Go to the archive keypad| Keypad[Enter the archive code]
+    Keypad -->|Invalid input format| Keypad
     Keypad -->|Correct code| Verified[Ending 3 - Verify and air the warning]
     Keypad -->|Incorrect code| Retry[Retry or leave the keypad]
     Retry -->|Retry| Keypad
@@ -54,16 +55,21 @@ Open the [live site](https://dim4312.github.io/WEB115-Final-Project/), or downlo
 - Click a choice button, or press **1** or **2** on the keyboard.
 - Hover over (or tab to) the scene image for a hint.
 - Clues you find are listed under **Clues**.
-- **Save progress** and **Load progress** keep your place in the same browser using `localStorage`.
+- Under **Progress**, choose **Save progress** or **Load progress**, then select **Apply**. The browser keeps your save using `localStorage`.
 - On the live site, a session cookie remembers the last ending you reached.
 
 ## JavaScript Features
 
 - A `Scene` class and a `scenes` object hold every scene's text, image, and choices, so adding a scene does not require new HTML.
-- One `showScene()` function updates the title, image, paragraphs, and buttons with DOM methods.
+- `showScene()` uses loops to update the paragraphs and choice buttons. `showClues()` uses `document.createElement()` to add each clue to the page.
 - The archive keypad uses a form `submit` event and a regular expression to accept exactly three digits, then branches to the verified ending or the retry scene.
 - Save and load use `JSON.stringify` / `JSON.parse` with `try...catch`, and a loaded save is checked before it is used.
 - Keyboard shortcuts, mouse and focus events for image hints, and focus management for screen reader users.
+
+## Sources and Credits
+
+- The story flowchart uses [Mermaid flowchart syntax](https://mermaid.js.org/syntax/flowchart.html).
+- The six scene illustrations were made for this project's playtest and are included in [the images folder](images/).
 
 ## Files
 
